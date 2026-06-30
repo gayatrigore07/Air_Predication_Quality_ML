@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VisualizationsRouteImport } from './routes/visualizations'
+import { Route as PredictionsRouteImport } from './routes/predictions'
 import { Route as MachineLearningRouteImport } from './routes/machine-learning'
 import { Route as IndexRouteImport } from './routes/index'
 
 const VisualizationsRoute = VisualizationsRouteImport.update({
   id: '/visualizations',
   path: '/visualizations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PredictionsRoute = PredictionsRouteImport.update({
+  id: '/predictions',
+  path: '/predictions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MachineLearningRoute = MachineLearningRouteImport.update({
@@ -32,30 +38,39 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/machine-learning': typeof MachineLearningRoute
+  '/predictions': typeof PredictionsRoute
   '/visualizations': typeof VisualizationsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/machine-learning': typeof MachineLearningRoute
+  '/predictions': typeof PredictionsRoute
   '/visualizations': typeof VisualizationsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/machine-learning': typeof MachineLearningRoute
+  '/predictions': typeof PredictionsRoute
   '/visualizations': typeof VisualizationsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/machine-learning' | '/visualizations'
+  fullPaths: '/' | '/machine-learning' | '/predictions' | '/visualizations'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/machine-learning' | '/visualizations'
-  id: '__root__' | '/' | '/machine-learning' | '/visualizations'
+  to: '/' | '/machine-learning' | '/predictions' | '/visualizations'
+  id:
+    | '__root__'
+    | '/'
+    | '/machine-learning'
+    | '/predictions'
+    | '/visualizations'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MachineLearningRoute: typeof MachineLearningRoute
+  PredictionsRoute: typeof PredictionsRoute
   VisualizationsRoute: typeof VisualizationsRoute
 }
 
@@ -66,6 +81,13 @@ declare module '@tanstack/react-router' {
       path: '/visualizations'
       fullPath: '/visualizations'
       preLoaderRoute: typeof VisualizationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/predictions': {
+      id: '/predictions'
+      path: '/predictions'
+      fullPath: '/predictions'
+      preLoaderRoute: typeof PredictionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/machine-learning': {
@@ -88,6 +110,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MachineLearningRoute: MachineLearningRoute,
+  PredictionsRoute: PredictionsRoute,
   VisualizationsRoute: VisualizationsRoute,
 }
 export const routeTree = rootRouteImport
