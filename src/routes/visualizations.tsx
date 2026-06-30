@@ -377,12 +377,3 @@ function Correlation({ dataset, numeric }: { dataset: Dataset; numeric: string[]
     </Panel>
   );
 }
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/visualizations')({
-  component: RouteComponent,
-})
-
-function RouteComponent() {
-  return <div>Hello "/visualizations"!</div>
-}
