@@ -234,12 +234,3 @@ const tooltipStyle = {
   background: "var(--color-card)",
   color: "var(--color-foreground)",
 } as const;
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/machine-learning')({
-  component: RouteComponent,
-})
-
-function RouteComponent() {
-  return <div>Hello "/machine-learning"!</div>
-}
