@@ -11,6 +11,14 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { DataProvider } from "../lib/data-context";
+import { DashboardLayout } from "../components/dashboard-layout";
+import "@fontsource/outfit/400.css";
+import "@fontsource/outfit/600.css";
+import "@fontsource/outfit/700.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
 
 function NotFoundComponent() {
   return (
@@ -77,11 +85,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Air Quality Analytics Dashboard" },
+      {
+        name: "description",
+        content:
+          "Interactive air quality analytics with in-browser machine learning, pollution predictions and health alerts.",
+      },
+      { name: "author", content: "AirSense" },
+      { property: "og:title", content: "Air Quality Analytics Dashboard" },
+      {
+        property: "og:description",
+        content:
+          "Interactive air quality analytics with in-browser machine learning, pollution predictions and health alerts.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
@@ -118,8 +134,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <DataProvider>
+        <DashboardLayout>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </DashboardLayout>
+      </DataProvider>
     </QueryClientProvider>
   );
 }

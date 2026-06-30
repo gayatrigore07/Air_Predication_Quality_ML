@@ -9,8 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VisualizationsRouteImport } from './routes/visualizations'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as PredictionsRouteImport } from './routes/predictions'
+import { Route as MachineLearningRouteImport } from './routes/machine-learning'
+import { Route as AnalysisRouteImport } from './routes/analysis'
 import { Route as IndexRouteImport } from './routes/index'
 
+const VisualizationsRoute = VisualizationsRouteImport.update({
+  id: '/visualizations',
+  path: '/visualizations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PredictionsRoute = PredictionsRouteImport.update({
+  id: '/predictions',
+  path: '/predictions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MachineLearningRoute = MachineLearningRouteImport.update({
+  id: '/machine-learning',
+  path: '/machine-learning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysisRoute = AnalysisRouteImport.update({
+  id: '/analysis',
+  path: '/analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +49,102 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analysis': typeof AnalysisRoute
+  '/machine-learning': typeof MachineLearningRoute
+  '/predictions': typeof PredictionsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/visualizations': typeof VisualizationsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analysis': typeof AnalysisRoute
+  '/machine-learning': typeof MachineLearningRoute
+  '/predictions': typeof PredictionsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/visualizations': typeof VisualizationsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analysis': typeof AnalysisRoute
+  '/machine-learning': typeof MachineLearningRoute
+  '/predictions': typeof PredictionsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/visualizations': typeof VisualizationsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/analysis'
+    | '/machine-learning'
+    | '/predictions'
+    | '/sitemap.xml'
+    | '/visualizations'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/analysis'
+    | '/machine-learning'
+    | '/predictions'
+    | '/sitemap.xml'
+    | '/visualizations'
+  id:
+    | '__root__'
+    | '/'
+    | '/analysis'
+    | '/machine-learning'
+    | '/predictions'
+    | '/sitemap.xml'
+    | '/visualizations'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalysisRoute: typeof AnalysisRoute
+  MachineLearningRoute: typeof MachineLearningRoute
+  PredictionsRoute: typeof PredictionsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  VisualizationsRoute: typeof VisualizationsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/visualizations': {
+      id: '/visualizations'
+      path: '/visualizations'
+      fullPath: '/visualizations'
+      preLoaderRoute: typeof VisualizationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/predictions': {
+      id: '/predictions'
+      path: '/predictions'
+      fullPath: '/predictions'
+      preLoaderRoute: typeof PredictionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/machine-learning': {
+      id: '/machine-learning'
+      path: '/machine-learning'
+      fullPath: '/machine-learning'
+      preLoaderRoute: typeof MachineLearningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analysis': {
+      id: '/analysis'
+      path: '/analysis'
+      fullPath: '/analysis'
+      preLoaderRoute: typeof AnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +157,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalysisRoute: AnalysisRoute,
+  MachineLearningRoute: MachineLearningRoute,
+  PredictionsRoute: PredictionsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  VisualizationsRoute: VisualizationsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
