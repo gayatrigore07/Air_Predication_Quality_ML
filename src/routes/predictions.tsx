@@ -227,12 +227,3 @@ function PredictionResult({
     </>
   );
 }
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/predictions')({
-  component: RouteComponent,
-})
-
-function RouteComponent() {
-  return <div>Hello "/predictions"!</div>
-}
