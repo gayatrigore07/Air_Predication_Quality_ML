@@ -303,7 +303,7 @@ function ScatterView({ dataset, numeric }: { dataset: Dataset; numeric: string[]
               background: "var(--color-card)",
               color: "var(--color-foreground)",
             }}
-            formatter={(v: number) => formatNumber(v, 2)}
+            formatter={(v) => formatNumber(Number(v), 2)}
             labelFormatter={() => ""}
           />
           <Scatter data={data} fill="var(--color-primary)" fillOpacity={0.55} />
