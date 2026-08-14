@@ -188,16 +188,24 @@ function PredictionResult({
   return (
     <>
       <div
-        className="overflow-hidden rounded-3xl p-8 text-center shadow-elevated"
-        style={{ background: `color-mix(in oklab, var(--color-${aqi.token}) 88%, black 0%)` }}
-      >
-        <p className="text-sm font-semibold uppercase tracking-wide text-white/85">Prediction Result</p>
-        <p className="mt-2 font-display text-6xl font-bold text-white">{formatNumber(value, 2)}</p>
-        <p className="mt-1 text-white/90">Predicted {target}</p>
-        <p className="mt-3 text-sm text-white/80">
-          Model: {model} · Confidence: {(confidence * 100).toFixed(1)}%
-        </p>
-      </div>
+  className="overflow-hidden rounded-3xl bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900 p-8 text-center shadow-elevated"
+>
+  <p className="text-sm font-semibold uppercase tracking-wide text-white/80">
+    Prediction Result
+  </p>
+
+  <p className="mt-2 font-display text-6xl font-bold text-white">
+    {formatNumber(value, 2)}
+  </p>
+
+  <p className="mt-1 text-lg text-white/90">
+    Predicted {target}
+  </p>
+
+  <p className="mt-3 text-sm text-white/75">
+    Model: {model} · Confidence: {(confidence * 100).toFixed(1)}%
+  </p>
+</div>
 
       <Panel
         title="Air Quality Alert"
